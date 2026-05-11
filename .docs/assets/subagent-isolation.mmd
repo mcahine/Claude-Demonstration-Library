@@ -1,0 +1,23 @@
+flowchart TD
+    subgraph main["主会话（你的上下文）"]
+        A[任务描述] --> B[委托子代理]
+        B --> C[收到摘要<br/>仅关键信息]
+        C --> D[继续工作]
+    end
+
+    subgraph sub["子代理（独立上下文）"]
+        E[接收任务] --> F[读取大量文件<br/>探索代码库]
+        F --> G[分析和总结]
+        G --> H[返回精简摘要]
+    end
+
+    B -.->|委托| E
+    H -.->|摘要| C
+
+    classDef mainBox fill:#e6f7e6,stroke:#67c23a,stroke-width:1px,color:#333
+    classDef subBox fill:#e6f3ff,stroke:#4a90d9,stroke-width:1px,color:#333
+    classDef node fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+
+    class main mainBox
+    class sub subBox
+    class A,B,C,D,E,F,G,H node

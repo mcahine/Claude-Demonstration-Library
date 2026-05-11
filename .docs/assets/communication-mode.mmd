@@ -1,0 +1,22 @@
+flowchart TD
+    A[你想做什么？] --> B{探索/学习？}
+    B -- 是 --> C[📖 提问模式<br/>直接问 Claude]
+    B -- 否 --> D{需求明确吗？}
+    D -- 是 --> E[🎯 指令模式<br/>具体提示 + 验证标准]
+    D -- 否 --> F{大型功能？}
+    F -- 是 --> G[🎤 采访模式<br/>让 Claude 采访你]
+    F -- 否 --> H[💬 对话模式<br/>渐进式细化]
+
+    classDef default fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef decision fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef questionNode fill:#e6f3ff,stroke:#4a90d9,stroke-width:1px,color:#333
+    classDef commandNode fill:#e6f7e6,stroke:#67c23a,stroke-width:1px,color:#333
+    classDef interviewNode fill:#fff8e6,stroke:#d4a373,stroke-width:1px,color:#333
+    classDef chatNode fill:#f0e6ff,stroke:#b08cd6,stroke-width:1px,color:#333
+
+    class A default
+    class B,D,F decision
+    class C questionNode
+    class E commandNode
+    class G interviewNode
+    class H chatNode

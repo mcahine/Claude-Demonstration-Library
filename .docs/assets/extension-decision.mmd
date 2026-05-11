@@ -1,0 +1,26 @@
+flowchart TD
+    A[我需要扩展 Claude Code] --> B{需要确定性<br/>保证吗？}
+    B -- 是，必须发生 --> C[Hooks ⚙️]
+    B -- 否 --> D{需要用户<br/>手动触发？}
+    D -- 是，简单工作流 --> E[Slash Commands 📝]
+    D -- 是，复杂 + AI 自发现 --> F[Skills 🧠]
+    D -- 否，AI 自动 --> G{需要独立<br/>上下文？}
+    G -- 是 --> H[子代理 🤖]
+    G -- 否 --> I{连接外部服务？}
+    I -- CLI 能搞定 --> J[CLI 工具 ⌨️]
+    I -- 需要常驻连接 --> K[MCP 🔌]
+
+    classDef default fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef decision fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef hooksNode fill:#e6f3ff,stroke:#4a90d9,stroke-width:1px,color:#333
+    classDef skillsNode fill:#ffe6f0,stroke:#d478a8,stroke-width:1px,color:#333
+    classDef agentNode fill:#e6f7e6,stroke:#67c23a,stroke-width:1px,color:#333
+    classDef mcpNode fill:#fff8e6,stroke:#d4a373,stroke-width:1px,color:#333
+
+    class A default
+    class B,D,G,I decision
+    class C hooksNode
+    class E,J default
+    class F skillsNode
+    class H agentNode
+    class K mcpNode

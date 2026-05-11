@@ -1,0 +1,19 @@
+flowchart TD
+    A[上下文状况] --> B{切换到<br/>不相关任务？}
+    B -- 是 --> C["/clear<br/>最简单最有效"]
+    B -- 否 --> D{上下文<br/>接近上限？}
+    D -- 否 --> E[继续工作]
+    D -- 即将到 --> F[自动压缩<br/>Claude 自动触发]
+    D -- 是 --> G{有重要的<br/>历史信息？}
+    G -- 否 --> C
+    G -- 是 --> H["/compact 指令<br/>手动压缩保留关键信息"]
+
+    classDef default fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef decision fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef clearNode fill:#e6f7e6,stroke:#67c23a,stroke-width:1px,color:#333
+    classDef compactNode fill:#e6f3ff,stroke:#4a90d9,stroke-width:1px,color:#333
+
+    class A,E,F default
+    class B,D,G decision
+    class C clearNode
+    class H compactNode

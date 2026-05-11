@@ -1,0 +1,23 @@
+flowchart LR
+    A[L2 IDE 协作者]
+    B[L3 初级<br/>单任务协作]
+    C[L3 中级<br/>高效单会话]
+    D[配置环境<br/>CLAUDE.md + Hooks +<br/>Skills]
+    E[L3 高级<br/>定制化工作流]
+    F[L4 Agent<br/>架构师]
+
+    A -->|安装 Claude Code<br/>学习基本命令| B
+    B -->|掌握 Plan Mode<br/>验证驱动开发| C
+    C -->|配置环境| D
+    D --> E
+    E -->|并行会话<br/>Worktree + CI/CD| F
+
+    classDef l2 fill:#e6f3ff,stroke:#4a90d9,stroke-width:1px,color:#333
+    classDef l3 fill:#e6f7e6,stroke:#67c23a,stroke-width:1px,color:#333
+    classDef config fill:#f0f0f0,stroke:#999,stroke-width:1px,color:#333
+    classDef l4 fill:#f0e6ff,stroke:#b08cd6,stroke-width:1px,color:#333
+
+    class A l2
+    class B,C,E l3
+    class D config
+    class F l4

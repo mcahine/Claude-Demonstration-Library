@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph writer["会话 A：Writer"]
+        A[实现 API 限流中间件]
+        C[根据反馈修改]
+    end
+
+    subgraph reviewer["会话 B：Reviewer"]
+        B[审查代码<br/>关注边界情况<br/>竞态条件<br/>模式一致性]
+    end
+
+    A -->|代码完成| B
+    B -->|审查反馈| C
+
+    classDef reviewerBox fill:#fff8e6,stroke:#d4a373,stroke-width:1px,color:#333
+    classDef writerBox fill:#e6f3ff,stroke:#4a90d9,stroke-width:1px,color:#333
+    classDef node fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+
+    class reviewer reviewerBox
+    class writer writerBox
+    class A,B,C node

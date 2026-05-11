@@ -1,0 +1,20 @@
+flowchart LR
+    A[工具请求] --> B{匹配 deny?}
+    B -- 是 --> C[🚫 阻止]
+    B -- 否 --> D{匹配 ask?}
+    D -- 是 --> E[❓ 提示用户]
+    D -- 否 --> F{匹配 allow?}
+    F -- 是 --> G[✅ 允许]
+    F -- 否 --> E
+
+    classDef startEnd fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef decision fill:#eef,stroke:#99c,stroke-width:1px,color:#333
+    classDef denyNode fill:#fcc,stroke:#e66,stroke-width:1px,color:#c33
+    classDef askNode fill:#ffe8cc,stroke:#d4a373,stroke-width:1px,color:#8c5e3c
+    classDef allowNode fill:#e6f7e6,stroke:#67c23a,stroke-width:1px,color:#3a7
+
+    class A startEnd
+    class B,D,F decision
+    class C denyNode
+    class E askNode
+    class G allowNode

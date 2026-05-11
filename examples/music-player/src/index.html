@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐播放器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 主播放器卡片 -->
+        <main class="player-card">
+            <div class="cover-wrap">
+                <img id="cover" class="cover" src="" alt="专辑封面">
+                <div class="cover-placeholder" id="coverPlaceholder">
+                    <span>🎵</span>
+                </div>
+            </div>
+
+            <div class="track-info">
+                <h1 id="title" class="title">未加载</h1>
+                <p id="artist" class="artist">请添加音乐</p>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="progress-area">
+                <span id="currentTime" class="time">0:00</span>
+                <input id="progressBar" class="progress-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+                <span id="duration" class="time">0:00</span>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button id="btnMode" class="btn-icon" title="切换播放模式" aria-label="切换播放模式">🔁</button>
+                <button id="btnPrev" class="btn-icon btn-nav" title="上一首" aria-label="上一首">⏮</button>
+                <button id="btnPlay" class="btn-play" title="播放/暂停" aria-label="播放">
+                    <span class="play-icon">▶</span>
+                </button>
+                <button id="btnNext" class="btn-icon btn-nav" title="下一首" aria-label="下一首">⏭</button>
+                <button id="btnAdd" class="btn-icon" title="添加本地音乐" aria-label="添加本地音乐">➕</button>
+            </div>
+
+            <!-- 音量 -->
+            <div class="volume-area">
+                <span class="volume-icon">🔊</span>
+                <input id="volumeBar" class="volume-bar" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="音量">
+            </div>
+        </main>
+
+        <!-- 播放列表 -->
+        <aside class="playlist-card">
+            <div class="playlist-header">
+                <h2>播放列表</h2>
+                <span id="trackCount" class="track-count">0 首</span>
+            </div>
+            <ul id="playlist" class="playlist">
+                <li class="empty-tip">暂无歌曲，点击 ➕ 添加本地音乐</li>
+            </ul>
+        </aside>
+    </div>
+
+    <!-- 隐藏的文件输入 -->
+    <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+
+    <!-- 音频元素 -->
+    <audio id="audio" preload="metadata"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
